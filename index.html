@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KXNNIFER — Everybody Wears Red.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ED142B;
+    color: #F2E9DB;
+    font-family: 'Space Mono', monospace;
+}
+
+.page {
+    min-height: 100svh;
+    padding: 35px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+}
+
+.logo {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 28px;
+}
+
+main {
+    max-width: 1000px;
+}
+
+h1 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(55px, 13vw, 180px);
+    line-height: 0.95;
+    margin: 0 0 25px;
+    letter-spacing: -1px;
+}
+
+.slogan {
+    font-weight: bold;
+    font-size: clamp(12px, 2vw, 22px);
+}
+
+.album {
+    border-top: 2px solid #F2E9DB;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.album h2 {
+    font-size: clamp(16px, 3vw, 28px);
+}
+
+.coming-soon {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.star {
+    font-size: 30px;
+}
+
+@media (max-width: 500px) {
+    .page {
+        padding: 25px 5%;
+    }
+
+    h1 {
+        font-size: 13vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header>
+    <span class="logo">KXNNIFER!</span>
+    <span>ERA 01 / 2027</span>
+</header>
+
+<main>
+    <h1>
+        EVERYBODY<br>
+        WEARS<br>
+        RED.
+    </h1>
+
+    <p class="slogan">
+        DIFFERENT STORIES. SAME COLOR.
+    </p>
+
+    <div class="album">
+        <h2>
+            I THOUGHT THIS WAS SUPPOSED TO BE DIFFERENT!
+        </h2>
+
+        <p class="coming-soon">
+            THE DEBUT ALBUM. COMING 2027.
+        </p>
+    </div>
+</main>
+
+<footer>
+    <span>KXNNIFER.XYZ</span>
+    <span class="star">✦</span>
+</footer>
+
+</div>
+
+</body>
+</html>
