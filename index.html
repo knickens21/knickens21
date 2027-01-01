@@ -4,130 +4,686 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KXNNIFER — Everybody Wears Red.</title>
 
+<title>KXNNIFER — Everybody Wears Red.</title>
+<meta name="description" content="Different stories. Same color. Discover the debut album from KXNNIFER.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --red: #ED142B;
+  --cherry: #780F24;
+  --pink: #F7A5B8;
+  --cream: #F2E9DB;
+  --black: #171717;
+}
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    background: #ED142B;
-    color: #F2E9DB;
-    font-family: 'Space Mono', monospace;
+  margin: 0;
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Space Mono', monospace;
 }
 
-.page {
-    min-height: 100svh;
-    padding: 35px 6%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 40px;
+h1, h2, h3 {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0 0 20px;
 }
 
-header, footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    font-size: 12px;
+p {
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px 5%;
+  border-bottom: 1px solid #444;
 }
 
 .logo {
-    font-family: 'Anton', Impact, sans-serif;
-    font-size: 28px;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 30px;
+  color: var(--red);
 }
 
-main {
-    max-width: 1000px;
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 12px;
 }
 
-h1 {
-    font-family: 'Anton', Impact, sans-serif;
-    font-weight: 400;
-    font-size: clamp(55px, 13vw, 180px);
-    line-height: 0.95;
-    margin: 0 0 25px;
-    letter-spacing: -1px;
+.nav-links a:hover {
+  color: var(--red);
 }
 
-.slogan {
-    font-weight: bold;
-    font-size: clamp(12px, 2vw, 22px);
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 60px 6%;
+  background:
+    linear-gradient(0deg, #171717, transparent 120%),
+    url('assets/cover.jpg') center / cover no-repeat;
+  background-color: #780F24;
+}
+
+.hero-content {
+  max-width: 900px;
+}
+
+.hero h1 {
+  font-size: clamp(65px, 13vw, 180px);
+  color: var(--red);
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 16px 24px;
+  border: 0;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+}
+
+.button:hover {
+  background: var(--cherry);
+}
+
+section {
+  padding: 80px 6%;
+}
+
+section h2 {
+  font-size: clamp(40px, 7vw, 85px);
+}
+
+.manifesto {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.manifesto p {
+  max-width: 800px;
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.generator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+label {
+  display: block;
+  margin: 24px 0 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #666;
+  background: #222;
+  color: white;
+  font: inherit;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.swatch.active {
+  border-color: white;
+  outline: 2px solid #888;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.download-buttons {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.note {
+  color: #BBB;
+  font-size: 12px;
+}
+
+.archive {
+  background: #222;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.archive-card {
+  aspect-ratio: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.archive-card h3 {
+  font-size: clamp(22px, 4vw, 48px);
+}
+
+.archive-card small {
+  font-size: 10px;
+}
+
+.music {
+  background: var(--cream);
+  color: var(--black);
 }
 
 .album {
-    border-top: 2px solid #F2E9DB;
-    padding-top: 20px;
-    margin-top: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
 }
 
-.album h2 {
-    font-size: clamp(16px, 3vw, 28px);
+.album img {
+  width: 100%;
+  display: block;
 }
 
-.coming-soon {
-    font-size: 12px;
-    letter-spacing: 2px;
+.tracklist {
+  padding-left: 25px;
+  line-height: 2.4;
+  font-size: 14px;
 }
 
-.star {
-    font-size: 30px;
+footer {
+  background: var(--red);
+  color: white;
+  padding: 40px 6%;
 }
 
-@media (max-width: 500px) {
-    .page {
-        padding: 25px 5%;
-    }
+footer h2 {
+  font-size: clamp(35px, 7vw, 80px);
+}
 
-    h1 {
-        font-size: 13vw;
-    }
+@media (max-width: 750px) {
+  .generator, .album {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    min-height: 75vh;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .archive-card {
+    padding: 15px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
+<nav>
+  <a href="#" class="logo">KXNNIFER!</a>
+  <div class="nav-links">
+    <a href="#about">ABOUT</a>
+    <a href="#red">YOUR RED</a>
+    <a href="#archive">ARCHIVE</a>
+    <a href="#music">MUSIC</a>
+  </div>
+</nav>
 
-<header>
-    <span class="logo">KXNNIFER!</span>
-    <span>ERA 01 / 2027</span>
+<header class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">KXNNIFER PRESENTS / 2027</p>
+    <h1>EVERYBODY<br>WEARS RED.</h1>
+    <p>Different stories. Same color.</p>
+    <a class="button" href="#red">
+      WHAT DOES YOUR RED MEAN? ↗
+    </a>
+  </div>
 </header>
 
-<main>
-    <h1>
-        EVERYBODY<br>
-        WEARS<br>
-        RED.
-    </h1>
+<section class="manifesto" id="about">
+  <p class="eyebrow">01 / THE MESSAGE</p>
+  <h2>YOU DON'T SEE EVERYTHING.</h2>
 
-    <p class="slogan">
-        DIFFERENT STORIES. SAME COLOR.
-    </p>
+  <p>
+    You see people laughing. You see people dancing.
+    You see people living. What you don't see is
+    everything they're carrying.
+  </p>
 
-    <div class="album">
-        <h2>
-            I THOUGHT THIS WAS SUPPOSED TO BE DIFFERENT!
-        </h2>
+  <p>
+    I'm wearing the most red because this is my story.
+    Everybody around me wears a little red because
+    they have stories of their own.
+  </p>
 
-        <p class="coming-soon">
-            THE DEBUT ALBUM. COMING 2027.
-        </p>
+  <p>
+    Life doesn't always turn out the way we imagine.
+    But that doesn't mean we have to stop enjoying it.
+  </p>
+
+  <p><strong>Everything went wrong. Dance anyway.</strong></p>
+  <p>— KXNNIFER</p>
+</section>
+
+<section id="red">
+  <p class="eyebrow">02 / THE EXPERIENCE</p>
+  <h2>WHAT DOES YOUR RED MEAN?</h2>
+
+  <p>
+    Choose a shade. Choose a message.
+    Make it yours.
+  </p>
+
+  <div class="generator">
+    <div class="controls">
+
+      <label>01 — CHOOSE YOUR RED</label>
+      <div class="swatches" id="swatches"></div>
+
+      <label for="phrase">02 — CHOOSE YOUR MESSAGE</label>
+      <select id="phrase">
+        <option>STILL FIGURING IT OUT.</option>
+        <option>DISAPPOINTED BUT STILL DANCING.</option>
+        <option>THIS WASN'T PART OF THE PLAN.</option>
+        <option>I CAN FEEL BOTH.</option>
+        <option>I DON'T KNOW YET.</option>
+        <option>I MISS WHO I USED TO BE.</option>
+        <option>I DESERVE TO HAVE FUN TOO.</option>
+        <option>A WORK IN PROGRESS.</option>
+        <option>MORE WHIMSY!</option>
+        <option>MY RED IS MINE.</option>
+        <option>EVERYTHING WENT WRONG. DANCE ANYWAY.</option>
+      </select>
+
+      <label for="custom">OR WRITE YOUR OWN</label>
+      <input
+        id="custom"
+        maxlength="100"
+        placeholder="Your words. Your red."
+      >
+
+      <label for="design">03 — CHOOSE YOUR DESIGN</label>
+      <select id="design">
+        <option value="bold">BITTERSWEET BOLD</option>
+        <option value="minimal">MINIMAL RED</option>
+        <option value="punk">BITTERSWEET PUNK</option>
+      </select>
+
+      <p class="note">
+        Your words stay in your browser.
+        Nothing is publicly submitted.
+        You don't owe anyone an explanation.
+      </p>
     </div>
-</main>
+
+    <div>
+      <canvas id="card" width="1080" height="1080"
+        aria-label="Your personalized campaign card">
+      </canvas>
+
+      <div class="download-buttons">
+        <button class="button" id="square">
+          DOWNLOAD SQUARE CARD ↓
+        </button>
+        <button class="button" id="story">
+          DOWNLOAD STORY CARD ↓
+        </button>
+      </div>
+
+      <p class="note">
+        Share your card if you want to.
+        #EverybodyWearsRed #KXNNIFER
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="archive" id="archive">
+  <p class="eyebrow">03 / DIFFERENT STORIES</p>
+  <h2>THE RED ARCHIVE.</h2>
+  <p>Different feelings. Different experiences. Same color.</p>
+
+  <div class="archive-grid">
+
+    <div class="archive-card" style="background:#780F24;color:white">
+      <small>EWR. / 001</small>
+      <h3>STILL FIGURING IT OUT.</h3>
+      <small>EVERYBODY WEARS RED.</small>
+    </div>
+
+    <div class="archive-card" style="background:#ED142B;color:white">
+      <small>EWR. / 002</small>
+      <h3>DISAPPOINTED BUT STILL DANCING.</h3>
+      <small>EVERYBODY WEARS RED.</small>
+    </div>
+
+    <div class="archive-card" style="background:#F7A5B8;color:#780F24">
+      <small>EWR. / 003</small>
+      <h3>I CAN FEEL BOTH.</h3>
+      <small>EVERYBODY WEARS RED.</small>
+    </div>
+
+    <div class="archive-card" style="background:#A84B50;color:white">
+      <small>EWR. / 004</small>
+      <h3>THIS WASN'T THE PLAN.</h3>
+      <small>EVERYBODY WEARS RED.</small>
+    </div>
+
+    <div class="archive-card" style="background:#B51E45;color:white">
+      <small>EWR. / 005</small>
+      <h3>I DESERVE TO HAVE FUN TOO.</h3>
+      <small>EVERYBODY WEARS RED.</small>
+    </div>
+
+    <div class="archive-card" style="background:#FF4141;color:#171717">
+      <small>EWR. / 006</small>
+      <h3>MY RED IS MINE.</h3>
+      <small>EVERYBODY WEARS RED.</small>
+    </div>
+
+  </div>
+  <p class="note">Illustrative campaign cards.</p>
+</section>
+
+<section class="music" id="music">
+  <p class="eyebrow">04 / THE SOUND OF RED</p>
+  <div class="album">
+
+    <img src="assets/cover.jpg"
+         alt="KXNNIFER debut album artwork"
+         onerror="this.hidden=true">
+
+    <div>
+      <h2>I THOUGHT THIS WAS SUPPOSED TO BE DIFFERENT!</h2>
+      <p>KXNNIFER — DEBUT ALBUM — 2027</p>
+
+      <p>
+        Sad lyrics. Loud speakers.
+        Bittersweet feelings. Hands in the air.
+      </p>
+
+      <ol class="tracklist">
+        <li>THIS WAS SUPPOSED TO BE DIFFERENT!</li>
+        <li>ADULTING!</li>
+        <li>THERAPISSED!</li>
+        <li>UNTHINK!</li>
+        <li>PARTY!</li>
+        <li>SEE YOU EVERYWHERE!</li>
+        <li>AFTER LIFE!</li>
+        <li>WASTED!</li>
+        <li>&lt;3, $, XXX!</li>
+        <li>WISH I COULD (FOCUS!)</li>
+        <li>LONG ISLAND!</li>
+        <li>WHIMSY!</li>
+      </ol>
+
+      <p><strong>COMING 2027.</strong></p>
+    </div>
+  </div>
+</section>
 
 <footer>
-    <span>KXNNIFER.XYZ</span>
-    <span class="star">✦</span>
+  <h2>EVERYBODY WEARS RED.</h2>
+  <p>DIFFERENT STORIES. SAME COLOR.</p>
+  <p>STAY SWEET. STAY STRANGE. STAY WHIMSICAL!</p>
+  <small>© 2027 KXNNIFER · KXNNVERSE</small>
 </footer>
 
-</div>
+<script>
+const colors = [
+  { hex: '#ED142B', name: 'Rage Red', ink: '#FFFFFF' },
+  { hex: '#780F24', name: 'Bitter Cherry', ink: '#FFFFFF' },
+  { hex: '#A84B50', name: 'Muted Crimson', ink: '#FFFFFF' },
+  { hex: '#F7A5B8', name: 'Sweet Pink', ink: '#780F24' },
+  { hex: '#FF4141', name: 'Euphoria Red', ink: '#171717' },
+  { hex: '#B51E45', name: 'Deep Raspberry', ink: '#FFFFFF' }
+];
+
+let selected = 0;
+
+const preview = document.getElementById('card');
+const phrase = document.getElementById('phrase');
+const custom = document.getElementById('custom');
+const design = document.getElementById('design');
+const swatches = document.getElementById('swatches');
+
+colors.forEach((color, index) => {
+  const button = document.createElement('button');
+  button.className = 'swatch';
+  button.style.backgroundColor = color.hex;
+  button.title = color.name;
+  button.setAttribute('aria-label', color.name);
+  button.setAttribute('aria-pressed', index === 0);
+
+  if (index === 0) button.classList.add('active');
+
+  button.addEventListener('click', () => {
+    selected = index;
+
+    document.querySelectorAll('.swatch').forEach((b, i) => {
+      b.classList.toggle('active', i === index);
+      b.setAttribute('aria-pressed', i === index);
+    });
+
+    drawCard(preview, 1080, 1080);
+  });
+
+  swatches.appendChild(button);
+});
+
+function wrapText(ctx, text, maxWidth) {
+  const lines = [];
+  let line = '';
+
+  for (const word of text.split(/\s+/)) {
+    const test = line ? line + ' ' + word : word;
+
+    if (ctx.measureText(test).width > maxWidth) {
+      if (line) lines.push(line);
+      line = '';
+
+      for (const char of word) {
+        if (ctx.measureText(line + char).width > maxWidth && line) {
+          lines.push(line);
+          line = char;
+        } else {
+          line += char;
+        }
+      }
+    } else {
+      line = test;
+    }
+  }
+
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawCard(canvas, width, height) {
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext('2d');
+  const color = colors[selected];
+  const message = (custom.value.trim() || phrase.value).toUpperCase();
+
+  const pad = 85;
+  const top = height === 1920 ? 260 : 100;
+  const bottom = height === 1920 ? height - 250 : height - 100;
+
+  ctx.fillStyle = color.hex;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = color.ink;
+  ctx.font = 'bold 30px "Space Mono", monospace';
+  ctx.textBaseline = 'top';
+  ctx.fillText('EVERYBODY WEARS RED.', pad, top);
+
+  ctx.textAlign = 'right';
+  ctx.fillText('✦', width - pad, top);
+  ctx.textAlign = 'left';
+
+  const centerY = (top + bottom) / 2;
+  const availableWidth = width - pad * 2 - 40;
+  let fontSize = 130;
+  let lines;
+
+  const fontFamily = design.value === 'minimal'
+    ? 'Georgia, serif'
+    : 'Anton, Impact, sans-serif';
+
+  do {
+    ctx.font = `${fontSize}px ${fontFamily}`;
+    lines = wrapText(ctx, message, availableWidth);
+    if (lines.length * fontSize * 1.12 <= 500) break;
+    fontSize -= 5;
+  } while (fontSize > 25);
+
+  const lineHeight = fontSize * 1.12;
+  const textHeight = lines.length * lineHeight;
+  let startY = centerY - textHeight / 2;
+
+  if (design.value === 'punk') {
+    ctx.fillStyle = '#171717';
+    ctx.fillRect(
+      pad - 20,
+      startY - 35,
+      width - pad * 2 + 40,
+      textHeight + 70
+    );
+    ctx.fillStyle = '#FFFFFF';
+  } else {
+    ctx.fillStyle = color.ink;
+  }
+
+  lines.forEach((line, index) => {
+    ctx.fillText(line, pad, startY + index * lineHeight);
+  });
+
+  ctx.strokeStyle = color.ink;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(pad, bottom - 105);
+  ctx.lineTo(width - pad, bottom - 105);
+  ctx.stroke();
+
+  ctx.fillStyle = color.ink;
+  ctx.font = 'bold 28px "Space Mono", monospace';
+  ctx.fillText('DIFFERENT STORIES. SAME COLOR.', pad, bottom - 80);
+
+  ctx.font = '24px "Space Mono", monospace';
+  ctx.fillText('KXNNIFER / 2027', pad, bottom - 35);
+  ctx.fillText('KXNNIFER.COM', pad, bottom + 5);
+}
+
+function update() {
+  drawCard(preview, 1080, 1080);
+}
+
+phrase.addEventListener('change', () => {
+  custom.value = '';
+  update();
+});
+
+custom.addEventListener('input', update);
+design.addEventListener('change', update);
+
+async function downloadCard(width, height, filename) {
+  await document.fonts.ready;
+
+  const canvas = document.createElement('canvas');
+  drawCard(canvas, width, height);
+
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.download = filename;
+    link.href = url;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, 'image/png');
+}
+
+document.getElementById('square').onclick = () => {
+  downloadCard(1080, 1080, 'my-red-square.png');
+};
+
+document.getElementById('story').onclick = () => {
+  downloadCard(1080, 1920, 'my-red-story.png');
+};
+
+update();
+document.fonts.ready.then(update);
+</script>
 
 </body>
 </html>
